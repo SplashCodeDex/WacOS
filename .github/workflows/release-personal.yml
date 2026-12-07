@@ -41,18 +41,22 @@ jobs:
           $ErrorActionPreference = 'Stop'
           $res = Join-Path $PWD 'rust-teste\target-unica\res'
           & powershell -NoProfile -ExecutionPolicy Bypass -File 'tools\recursos.ps1' -Out $res
-          $rc = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\rc.exe" -ErrorAction SilentlyContinue |
+          $kitRoot = Join-Path ${env:ProgramFiles(x86)} 'Windows Kits\10'
+          $rc = Get-ChildItem "$kitRoot\bin\*\x64\rc.exe" -ErrorAction SilentlyContinue |
             Sort-Object { [version]($_.Directory.Parent.Name) } -ErrorAction SilentlyContinue | Select-Object -Last 1
           if (-not $rc) { throw 'Windows SDK rc.exe not found' }
-          $inc = Join-Path (Split-Path (Split-Path (Split-Path $rc.FullName))) '..\Include'
           $ver = $rc.Directory.Parent.Name
-          $incs = @("$inc\$ver\um", "$inc\$ver\shared") | Where-Object { Test-Path $_ }
+          $incs = @("$kitRoot\Include\$ver\um", "$kitRoot\Include\$ver\shared", "$kitRoot\Include\$ver\ucrt") | Where-Object { Test-Path $_ }
+          if ($incs.Count -eq 0) { throw "Windows SDK include directories not found for $ver" }
+          Write-Host "Using rc.exe: $($rc.FullName) with includes: $($incs -join '; ')"
           Push-Location $res
           try {
             foreach ($name in 'WacOSShell', 'WacOSSettings') {
               $rcFile = "$name.rc"
               if (Test-Path $rcFile) {
-                $rcArgs = @('/nologo') + ($incs | ForEach-Object { "/i`"$_`"" }) + @("/fo$name.res", $rcFile)
+                $rcArgs = @('/nologo')
+                foreach ($d in $incs) { $rcArgs += @('/i', $d) }
+                $rcArgs += @("/fo$name.res", $rcFile)
                 & $rc.FullName @rcArgs
                 if ($LASTEXITCODE) { throw "rc failed on $rcFile" }
               }
