@@ -331,3 +331,5 @@
 { L"Para quem vem do Windows: minimizar, ampliar e fechar ficam no canto direito da barra de título, com o fechar na ponta. Não vale nos apps com barra própria.", L"Windows から来た人向け：しまう、拡大、閉じるをタイトルバーの右端に置き、閉じるを一番端にします。独自のタイトルバーを持つアプリには適用されません。" },
 { L"Launchpad em tela cheia (Tahoe e Golden Gate)", L"フルスクリーン Launchpad（Tahoe と Golden Gate）" },
 { L"Abre o Launchpad em tela inteira em vez do painel Aplicativos do Spotlight.", L"Spotlight のアプリパネルの代わりに Launchpad をフルスクリーンで開きます。" },
+{ L"Revelação descendente com mola", L"下向きスプリング表示" },
+{ L"A Central de Controle e a Central de Notificações abrem de cima para baixo com mola elástica e fade.", L"コントロールセンターと通知センターが弾むスプリングとフェードインで上から下に現れます。" },

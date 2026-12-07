@@ -331,3 +331,5 @@
 { L"Para quem vem do Windows: minimizar, ampliar e fechar ficam no canto direito da barra de título, com o fechar na ponta. Não vale nos apps com barra própria.", L"Windows'tan gelenler için: simge durumuna küçült, büyüt ve kapat başlık çubuğunun sağ köşesinde durur, kapat en kenardadır. Kendi başlık çubuğu olan uygulamalarda geçerli değildir." },
 { L"Launchpad em tela cheia (Tahoe e Golden Gate)", L"Tam ekran Launchpad (Tahoe ve Golden Gate)" },
 { L"Abre o Launchpad em tela inteira em vez do painel Aplicativos do Spotlight.", L"Spotlight Uygulamalar paneli yerine Launchpad'i tam ekran açar." },
+{ L"Revelação descendente com mola", L"Aşağı doğru yaylı açılış" },
+{ L"A Central de Controle e a Central de Notificações abrem de cima para baixo com mola elástica e fade.", L"Denetim Merkezi ve Bildirim Merkezi yukarıdan aşağıya yaylı bir sıçrama ve solma efektiyle açılır." },

@@ -526,3 +526,5 @@
 { L"Para quem vem do Windows: minimizar, ampliar e fechar ficam no canto direito da barra de título, com o fechar na ponta. Não vale nos apps com barra própria.", L"For people coming from Windows: minimize, zoom and close sit in the right corner of the title bar, with close at the edge. Does not apply to apps with their own title bar." },
 { L"Launchpad em tela cheia (Tahoe e Golden Gate)", L"Full-screen Launchpad (Tahoe and Golden Gate)" },
 { L"Abre o Launchpad em tela inteira em vez do painel Aplicativos do Spotlight.", L"Opens Launchpad full-screen instead of the Spotlight Apps panel." },
+{ L"Revelação descendente com mola", L"Downward spring reveal" },
+{ L"A Central de Controle e a Central de Notificações abrem de cima para baixo com mola elástica e fade.", L"Control Center and Notification Center reveal downward with a bouncy spring and fade-in." },

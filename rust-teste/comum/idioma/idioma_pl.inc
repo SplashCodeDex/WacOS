@@ -331,3 +331,5 @@
 { L"Para quem vem do Windows: minimizar, ampliar e fechar ficam no canto direito da barra de título, com o fechar na ponta. Não vale nos apps com barra própria.", L"Dla osób przyzwyczajonych do Windows: minimalizuj, powiększ i zamknij są w prawym rogu paska tytułu, zamknij na samym brzegu. Nie dotyczy aplikacji z własnym paskiem." },
 { L"Launchpad em tela cheia (Tahoe e Golden Gate)", L"Pełnoekranowy Launchpad (Tahoe i Golden Gate)" },
 { L"Abre o Launchpad em tela inteira em vez do painel Aplicativos do Spotlight.", L"Otwiera Launchpad na pełnym ekranie zamiast panelu Aplikacje w Spotlight." },
+{ L"Revelação descendente com mola", L"Sprężyste wysuwanie w dół" },
+{ L"A Central de Controle e a Central de Notificações abrem de cima para baixo com mola elástica e fade.", L"Centrum sterowania i Centrum powiadomień rozwijają się w dół ze sprężystym efektem i płynnym pojawianiem." },

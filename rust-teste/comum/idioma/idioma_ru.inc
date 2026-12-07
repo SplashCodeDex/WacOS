@@ -331,3 +331,5 @@
 { L"Para quem vem do Windows: minimizar, ampliar e fechar ficam no canto direito da barra de título, com o fechar na ponta. Não vale nos apps com barra própria.", L"Для тех, кто привык к Windows: кнопки «свернуть», «увеличить» и «закрыть» находятся в правом углу строки заголовка, «закрыть» — с краю. Не действует в приложениях с собственной строкой заголовка." },
 { L"Launchpad em tela cheia (Tahoe e Golden Gate)", L"Полноэкранный Launchpad (Tahoe и Golden Gate)" },
 { L"Abre o Launchpad em tela inteira em vez do painel Aplicativos do Spotlight.", L"Открывает Launchpad на весь экран вместо панели «Приложения» в Spotlight." },
+{ L"Revelação descendente com mola", L"Пружинное раскрытие вниз" },
+{ L"A Central de Controle e a Central de Notificações abrem de cima para baixo com mola elástica e fade.", L"Пункт управления и Центр уведомлений плавно появляются сверху вниз с пружинным эффектом." },

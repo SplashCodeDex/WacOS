@@ -295,3 +295,5 @@
 { L"Para quem vem do Windows: minimizar, ampliar e fechar ficam no canto direito da barra de título, com o fechar na ponta. Não vale nos apps com barra própria.", L"Dành cho người quen Windows: thu nhỏ, phóng to và đóng nằm ở góc phải thanh tiêu đề, nút đóng ở ngoài cùng. Không áp dụng cho ứng dụng có thanh tiêu đề riêng." },
 { L"Launchpad em tela cheia (Tahoe e Golden Gate)", L"Launchpad toàn màn hình (Tahoe và Golden Gate)" },
 { L"Abre o Launchpad em tela inteira em vez do painel Aplicativos do Spotlight.", L"Mở Launchpad toàn màn hình thay vì bảng Ứng dụng của Spotlight." },
+{ L"Revelação descendente com mola", L"Hiện xuống với hiệu ứng lò xo" },
+{ L"A Central de Controle e a Central de Notificações abrem de cima para baixo com mola elástica e fade.", L"Trung tâm điều khiển và Trung tâm thông báo mở xuống với chuyển động lò xo đàn hồi và mờ dần." },
