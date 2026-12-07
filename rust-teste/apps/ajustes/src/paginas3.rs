@@ -110,7 +110,7 @@ pub fn personalizar_dock() -> Page {
         lp,
         // pedido no Discord (IggY): pastas no Launchpad, como no Mac; desligado, nada muda
         flag("Pastas no Launchpad", "launchpad_pastas", "0", "Segure um ícone do Launchpad e arraste-o sobre outro para criar uma pasta."),
-        flag("Launchpad em tela cheia (Tahoe e Golden Gate)", "launchpad_tela_cheia", "0", "Abre o Launchpad em tela inteira em vez do painel Aplicativos do Spotlight."),
+        flag("Launchpad em tela cheia (Tahoe e Golden Gate)", "launchpad_tela_cheia", "1", "Abre o Launchpad em tela inteira em vez do painel Aplicativos do Spotlight."),
         flag("Mostrar a divisória", "dock_separador", "1", ""),
         flag("Separar os apps abertos que não estão no Dock", "dock_separar_abertos", "1", ""),
         flag("Pôr os ícones fora do formato num quadrado cinza (Tahoe e Golden Gate)", "dock_icones_cinza", "1", ""),
@@ -802,7 +802,7 @@ pub fn notificacoes() -> Page {
         dur,
         flag("Calendário na Central de Notificações", "central_calendario", "1", ""),
         flag("Relógio na Central de Notificações", "central_relogio", "1", ""),
-        flag("Revelação descendente com mola", "painel_revelar_mola", "0", "A Central de Controle e a Central de Notificações abrem de cima para baixo com mola elástica e fade."),
+        flag("Revelação descendente com mola", "painel_revelar_mola", "1", "A Central de Controle e a Central de Notificações abrem de cima para baixo com mola elástica e fade."),
     ], "Central de Notificações", ""));
     p
 }

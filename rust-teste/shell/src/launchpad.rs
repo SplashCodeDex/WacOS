@@ -513,7 +513,7 @@ fn pastas_on() -> bool {
 }
 /// com launchpad_tela_cheia=1, o Launchpad abre em tela inteira também no Tahoe e no Golden Gate
 fn tela_cheia_on() -> bool {
-    shell::setting("launchpad_tela_cheia", "0") == "1"
+    shell::setting("launchpad_tela_cheia", "1") == "1"
 }
 fn usa_spotlight() -> bool {
     liquid::on() && !tela_cheia_on()

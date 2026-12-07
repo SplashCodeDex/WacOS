@@ -195,7 +195,7 @@ pub fn tick() -> f64 {
 }
 /// Opção de revelação com mola para baixo e fade-in na Central de Controle e na Central de Notificações
 pub fn reveal_panels() -> bool {
-    crate::shell::setting("painel_revelar_mola", "0") == "1"
+    crate::shell::setting("painel_revelar_mola", "1") == "1"
 }
 /// Solução analítica fechada de oscilador harmônico (massa = 1, velocidade em unidades/s, dt em segundos).
 pub fn step_spring(x: f32, v: f32, target: f32, damping_ratio: f32, stiffness: f32, dt_sec: f32) -> (f32, f32) {
