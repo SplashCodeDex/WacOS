@@ -1,0 +1,125 @@
+name: Build Personal WacOS Package
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install stable Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - name: Download upstream WacOS build-67 base package
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Invoke-WebRequest -Uri 'https://github.com/renzyxreal/WacOS/releases/download/build-67/WacOS-build-67.zip' -OutFile 'dist\base.zip'
+          New-Item -ItemType Directory -Force dist\pkg | Out-Null
+          tar.exe -x -f dist\base.zip -C dist\pkg
+          # Copy sequoia icons for .exe resource icons if present in base package
+          $pkgRoot = (Get-ChildItem dist\pkg -Filter 'WacOSShell.exe' -Recurse | Select-Object -First 1).Directory.Parent.FullName
+          Write-Host "Detected package root: $pkgRoot"
+          if ((Test-Path "$pkgRoot\icones\sequoia") -and -not (Test-Path 'icones\sequoia')) {
+            New-Item -ItemType Directory -Force 'icones\sequoia' | Out-Null
+            Copy-Item "$pkgRoot\icones\sequoia\*" 'icones\sequoia\' -Recurse -Force
+          }
+
+      - name: Compile Windows resources (icons & VERSIONINFO)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $res = Join-Path $PWD 'rust-teste\target-unica\res'
+          & powershell -NoProfile -ExecutionPolicy Bypass -File 'tools\recursos.ps1' -Out $res
+          $rc = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\rc.exe" -ErrorAction SilentlyContinue |
+            Sort-Object { [version]($_.Directory.Parent.Name) } -ErrorAction SilentlyContinue | Select-Object -Last 1
+          if (-not $rc) { throw 'Windows SDK rc.exe not found' }
+          $inc = Join-Path (Split-Path (Split-Path (Split-Path $rc.FullName))) '..\Include'
+          $ver = $rc.Directory.Parent.Name
+          $incs = @("$inc\$ver\um", "$inc\$ver\shared") | Where-Object { Test-Path $_ }
+          Push-Location $res
+          try {
+            foreach ($name in 'WacOSShell', 'WacOSSettings') {
+              $rcFile = "$name.rc"
+              if (Test-Path $rcFile) {
+                $rcArgs = @('/nologo') + ($incs | ForEach-Object { "/i`"$_`"" }) + @("/fo$name.res", $rcFile)
+                & $rc.FullName @rcArgs
+                if ($LASTEXITCODE) { throw "rc failed on $rcFile" }
+              }
+            }
+          } finally { Pop-Location }
+
+      - name: Run unit tests & build release WacOSShell and WacOSSettings (single edition)
+        shell: pwsh
+        env:
+          WACOS_EDICAO_UNICA: '1'
+          CARGO_TARGET_DIR: ${{ github.workspace }}\rust-teste\target-unica
+          WACOS_RES: ${{ github.workspace }}\rust-teste\target-unica\res
+          RUSTFLAGS: '--remap-path-prefix=C:\Users\runneradmin=C:\Users\user'
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Push-Location rust-teste
+          try {
+            cargo test -p wacos-shell anim::tests -- --nocapture
+            if ($LASTEXITCODE) { throw 'anim unit tests failed' }
+            cargo build --release -p wacos-shell -p wacos-ajustes
+            if ($LASTEXITCODE) { throw 'cargo build failed' }
+          } finally { Pop-Location }
+
+      - name: Repackage installer zip
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $shellExe = Get-ChildItem dist\pkg -Filter 'WacOSShell.exe' -Recurse | Select-Object -First 1
+          if (-not $shellExe) { throw 'WacOSShell.exe not found in base zip' }
+          $binDir = $shellExe.Directory.FullName
+          $pkgRoot = $shellExe.Directory.Parent.FullName
+          Copy-Item 'rust-teste\target-unica\release\WacOSShell.exe' "$binDir\WacOSShell.exe" -Force
+          Copy-Item 'rust-teste\target-unica\release\WacOSSettings.exe' "$binDir\WacOSSettings.exe" -Force
+          $sha = (git rev-parse --short HEAD).Trim()
+          Set-Content -Encoding utf8 "$binDir\versao.txt" @('build-67-personal', $sha, (Get-Date -Format 'yyyy-MM-dd HH:mm'))
+          # Ensure any bundled ajustes.txt does not disable personal defaults
+          $aj = Join-Path $pkgRoot 'ajustes\ajustes.txt'
+          if (Test-Path $aj) {
+            $lines = Get-Content $aj -Encoding utf8 | Where-Object { $_ -notmatch '^(launchpad_tela_cheia|painel_revelar_mola)=' }
+            Set-Content -Encoding utf8 $aj $lines
+          }
+          $zipOut = Join-Path $PWD 'dist\WacOS-build-67-personal.zip'
+          if (Test-Path $zipOut) { Remove-Item $zipOut -Force }
+          tar.exe -a -c -f $zipOut -C dist\pkg .
+          Write-Host "Built $zipOut ($([math]::Round((Get-Item $zipOut).Length / 1MB, 1)) MB)"
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: WacOS-build-67-personal
+          path: dist/WacOS-build-67-personal.zip
+
+      - name: Publish GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $tag = 'build-67-personal'
+          $notes = @"
+          Personal WacOS build (based on build-67) with both features enabled by default:
+          - Full-screen Launchpad on macOS Tahoe & Golden Gate (\`launchpad_tela_cheia=1\`)
+          - Downward spring-bouncy fade-in reveal for Control Center, Notification Center, and notification banners (\`painel_revelar_mola=1\`)
+
+          Unzip \`WacOS-build-67-personal.zip\` and double-click \`WacOSSetup.exe\` to install.
+          "@
+          gh release delete $tag --yes 2>$null
+          gh release create $tag dist\WacOS-build-67-personal.zip `
+            --title "WacOS build-67 (Personal: Full-screen Launchpad + Spring Reveal)" `
+            --notes $notes
